@@ -61,11 +61,11 @@ class CrearTarea(LoginRequiredMixin, CreateView):
 
     def form_valid(self, form):
         form.instance.usuario = self.request.user
-        return super(CrearTarea).form_valid(form)
+        return super(CrearTarea, self).form_valid(form)
 
 class EditarTarea(UpdateView):
     model = Tarea
-    fields = ['titulo', 'desripcion', 'completo']
+    fields = ['titulo', 'descripcion', 'completo']
     success_url = reverse_lazy('tareas')
 
 class EliminarTarea(DeleteView):
